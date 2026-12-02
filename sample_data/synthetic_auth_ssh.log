@@ -1,0 +1,60 @@
+Nov 15 02:14:03 edge-prod-01 sshd[10412]: Failed password for root from 198.51.100.88 port 51204 ssh2
+Nov 15 02:14:09 edge-prod-01 sshd[10414]: Failed password for root from 198.51.100.88 port 51218 ssh2
+Nov 15 02:14:15 edge-prod-01 sshd[10416]: Failed password for root from 198.51.100.88 port 51229 ssh2
+Nov 15 02:14:24 edge-prod-01 sshd[10419]: Failed password for invalid user admin from 198.51.100.88 port 51241 ssh2
+Nov 15 02:14:31 edge-prod-01 sshd[10421]: Failed password for root from 198.51.100.88 port 51255 ssh2
+Nov 15 02:15:02 edge-prod-01 sshd[10425]: Disconnected from authenticating user root 198.51.100.88 port 51255 [preauth]
+Nov 15 03:41:10 edge-prod-01 sshd[10501]: Failed password for invalid user support from 203.0.113.19 port 44102 ssh2
+Nov 15 03:41:18 edge-prod-01 sshd[10503]: Failed password for invalid user backup from 203.0.113.19 port 44119 ssh2
+Nov 15 05:12:44 edge-prod-01 sshd[10602]: Failed password for invalid user nagios from 203.0.113.53 port 39810 ssh2
+Nov 15 08:02:11 edge-prod-01 sshd[10710]: Accepted publickey for alex.ops from 192.0.2.10 port 54120 ssh2: ED25519 SHA256:SyntheticKeyFingerprint001
+Nov 15 08:02:11 edge-prod-01 sshd[10710]: pam_unix(sshd:session): session opened for user alex.ops(uid=1001) by (uid=0)
+Nov 15 08:15:30 edge-prod-01 sshd[10742]: Accepted publickey for maya.sre from 192.0.2.14 port 54398 ssh2: ED25519 SHA256:SyntheticKeyFingerprint002
+Nov 15 08:45:02 edge-prod-01 sshd[10788]: Accepted publickey for deploy from 192.0.2.25 port 55004 ssh2: ED25519 SHA256:SyntheticKeyFingerprint003
+Nov 15 09:10:05 edge-prod-01 sshd[10820]: Failed password for root from 198.51.100.42 port 60001 ssh2
+Nov 15 09:10:07 edge-prod-01 sshd[10822]: Failed password for root from 198.51.100.42 port 60004 ssh2
+Nov 15 09:10:09 edge-prod-01 sshd[10824]: Failed password for root from 198.51.100.42 port 60009 ssh2
+Nov 15 09:10:11 edge-prod-01 sshd[10826]: Failed password for invalid user admin from 198.51.100.42 port 60015 ssh2
+Nov 15 09:10:13 edge-prod-01 sshd[10828]: Failed password for invalid user admin from 198.51.100.42 port 60019 ssh2
+Nov 15 09:10:15 edge-prod-01 sshd[10830]: Failed password for invalid user admin from 198.51.100.42 port 60024 ssh2
+Nov 15 09:10:18 edge-prod-01 sshd[10832]: Failed password for ubuntu from 198.51.100.42 port 60031 ssh2
+Nov 15 09:10:20 edge-prod-01 sshd[10834]: Failed password for ubuntu from 198.51.100.42 port 60038 ssh2
+Nov 15 09:10:22 edge-prod-01 sshd[10836]: Failed password for ubuntu from 198.51.100.42 port 60044 ssh2
+Nov 15 09:10:25 edge-prod-01 sshd[10838]: Failed password for invalid user postgres from 198.51.100.42 port 60050 ssh2
+Nov 15 09:10:27 edge-prod-01 sshd[10840]: Failed password for invalid user oracle from 198.51.100.42 port 60056 ssh2
+Nov 15 09:10:29 edge-prod-01 sshd[10842]: Failed password for invalid user test from 198.51.100.42 port 60061 ssh2
+Nov 15 09:10:31 edge-prod-01 sshd[10844]: Failed password for invalid user guest from 198.51.100.42 port 60067 ssh2
+Nov 15 09:10:34 edge-prod-01 sshd[10846]: Failed password for root from 198.51.100.42 port 60072 ssh2
+Nov 15 09:10:36 edge-prod-01 sshd[10848]: Failed password for root from 198.51.100.42 port 60079 ssh2
+Nov 15 09:10:39 edge-prod-01 sshd[10850]: Failed password for invalid user devops from 198.51.100.42 port 60085 ssh2
+Nov 15 09:10:41 edge-prod-01 sshd[10852]: Failed password for invalid user git from 198.51.100.42 port 60092 ssh2
+Nov 15 09:10:44 edge-prod-01 sshd[10854]: Failed password for ubuntu from 198.51.100.42 port 60098 ssh2
+Nov 15 09:10:47 edge-prod-01 sshd[10856]: Failed password for invalid user admin from 198.51.100.42 port 60104 ssh2
+Nov 15 09:10:50 edge-prod-01 sshd[10858]: Failed password for root from 198.51.100.42 port 60110 ssh2
+Nov 15 09:10:53 edge-prod-01 sshd[10860]: Connection closed by authenticating user root 198.51.100.42 port 60110 [preauth]
+Nov 15 09:32:18 edge-prod-01 sshd[10912]: Accepted publickey for elena.sec from 192.0.2.25 port 55412 ssh2: ED25519 SHA256:SyntheticKeyFingerprint004
+Nov 15 10:04:12 edge-prod-01 sshd[10960]: Failed password for invalid user ftpuser from 203.0.113.53 port 40112 ssh2
+Nov 15 10:18:45 edge-prod-01 sshd[10991]: Accepted publickey for alex.ops from 192.0.2.10 port 54880 ssh2: ED25519 SHA256:SyntheticKeyFingerprint001
+Nov 15 11:05:19 edge-prod-01 sshd[11044]: Failed password for invalid user tomcat from 203.0.113.19 port 44905 ssh2
+Nov 15 11:22:03 edge-prod-01 sshd[11101]: Failed password for carlos.dev from 203.0.113.77 port 49102 ssh2
+Nov 15 11:22:11 edge-prod-01 sshd[11103]: Failed password for carlos.dev from 203.0.113.77 port 49115 ssh2
+Nov 15 11:22:19 edge-prod-01 sshd[11105]: Failed password for carlos.dev from 203.0.113.77 port 49128 ssh2
+Nov 15 11:22:28 edge-prod-01 sshd[11107]: Failed password for carlos.dev from 203.0.113.77 port 49141 ssh2
+Nov 15 11:22:36 edge-prod-01 sshd[11109]: Failed password for carlos.dev from 203.0.113.77 port 49154 ssh2
+Nov 15 11:22:45 edge-prod-01 sshd[11111]: Failed password for carlos.dev from 203.0.113.77 port 49169 ssh2
+Nov 15 11:22:54 edge-prod-01 sshd[11113]: Accepted password for carlos.dev from 203.0.113.77 port 49180 ssh2
+Nov 15 11:22:54 edge-prod-01 sshd[11113]: pam_unix(sshd:session): session opened for user carlos.dev(uid=1004) by (uid=0)
+Nov 15 12:01:08 edge-prod-01 sshd[11205]: Accepted publickey for deploy from 192.0.2.25 port 55910 ssh2: ED25519 SHA256:SyntheticKeyFingerprint003
+Nov 15 13:14:22 edge-prod-01 sshd[11260]: Failed password for invalid user jenkins from 203.0.113.53 port 41205 ssh2
+Nov 15 14:07:33 edge-prod-01 sshd[11310]: Accepted publickey for maya.sre from 192.0.2.14 port 55110 ssh2: ED25519 SHA256:SyntheticKeyFingerprint002
+Nov 15 14:55:19 edge-prod-01 sshd[11348]: Failed password for invalid user staging from 203.0.113.19 port 45320 ssh2
+Nov 15 15:20:41 edge-prod-01 sshd[11390]: Accepted publickey for alex.ops from 192.0.2.10 port 55304 ssh2: ED25519 SHA256:SyntheticKeyFingerprint001
+Nov 15 16:05:11 edge-prod-01 sshd[11430]: Failed password for invalid user monitor from 198.51.100.88 port 52410 ssh2
+Nov 15 16:40:00 edge-prod-01 sshd[11472]: Accepted publickey for deploy from 192.0.2.25 port 56201 ssh2: ED25519 SHA256:SyntheticKeyFingerprint003
+Nov 15 17:12:49 edge-prod-01 sshd[11515]: Accepted publickey for elena.sec from 192.0.2.14 port 55678 ssh2: ED25519 SHA256:SyntheticKeyFingerprint004
+Nov 15 18:03:27 edge-prod-01 sshd[11560]: Failed password for invalid user ubuntu from 203.0.113.53 port 41890 ssh2
+Nov 15 19:44:15 edge-prod-01 sshd[11602]: Accepted publickey for deploy from 192.0.2.25 port 56812 ssh2: ED25519 SHA256:SyntheticKeyFingerprint003
+Nov 15 21:11:09 edge-prod-01 sshd[11648]: Failed password for invalid user admin from 203.0.113.19 port 46011 ssh2
+Nov 15 22:30:54 edge-prod-01 sshd[11690]: Failed password for root from 198.51.100.42 port 61402 ssh2
+Nov 15 23:18:40 edge-prod-01 sshd[11730]: Failed password for root from 198.51.100.88 port 53118 ssh2
+Nov 15 23:55:12 edge-prod-01 sshd[11765]: Accepted publickey for maya.sre from 192.0.2.14 port 56044 ssh2: ED25519 SHA256:SyntheticKeyFingerprint002

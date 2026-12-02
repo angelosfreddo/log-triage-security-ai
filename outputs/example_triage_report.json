@@ -1,0 +1,339 @@
+{
+  "metadata": {
+    "tool": "log-triage-security-ai",
+    "generated_at_utc": "2026-12-02T17:44:44.676492+00:00",
+    "source_file": "sample_data/synthetic_auth_ssh.log",
+    "line_stats": {
+      "total_lines": 60,
+      "parsed_events": 56,
+      "skipped_lines": 4
+    },
+    "event_time_range": {
+      "start": "2026-11-15T02:14:03+00:00",
+      "end": "2026-11-15T23:55:12+00:00"
+    },
+    "detection_thresholds": {
+      "brute_force_threshold": 5,
+      "compromise_min_failures": 3,
+      "off_hours_utc_window": "00:00-06:00"
+    }
+  },
+  "overall_severity": "HIGH",
+  "summary_counts": {
+    "total_auth_events": 56,
+    "accepted_logins": 13,
+    "failed_attempts": 43,
+    "unique_source_ips": 8,
+    "total_findings": 6,
+    "by_auth_method": {
+      "password": 44,
+      "publickey": 12
+    }
+  },
+  "targeted_usernames": [
+    {
+      "username": "root",
+      "failed_attempts": 12,
+      "invalid_user_flags": 0,
+      "high_value_account": true
+    },
+    {
+      "username": "admin",
+      "failed_attempts": 6,
+      "invalid_user_flags": 6,
+      "high_value_account": true
+    },
+    {
+      "username": "carlos.dev",
+      "failed_attempts": 6,
+      "invalid_user_flags": 0,
+      "high_value_account": false
+    },
+    {
+      "username": "ubuntu",
+      "failed_attempts": 5,
+      "invalid_user_flags": 1,
+      "high_value_account": true
+    },
+    {
+      "username": "support",
+      "failed_attempts": 1,
+      "invalid_user_flags": 1,
+      "high_value_account": false
+    },
+    {
+      "username": "backup",
+      "failed_attempts": 1,
+      "invalid_user_flags": 1,
+      "high_value_account": false
+    },
+    {
+      "username": "nagios",
+      "failed_attempts": 1,
+      "invalid_user_flags": 1,
+      "high_value_account": false
+    },
+    {
+      "username": "postgres",
+      "failed_attempts": 1,
+      "invalid_user_flags": 1,
+      "high_value_account": true
+    },
+    {
+      "username": "oracle",
+      "failed_attempts": 1,
+      "invalid_user_flags": 1,
+      "high_value_account": true
+    },
+    {
+      "username": "test",
+      "failed_attempts": 1,
+      "invalid_user_flags": 1,
+      "high_value_account": false
+    }
+  ],
+  "detections": {
+    "brute_force_sources": [
+      {
+        "source_ip": "198.51.100.42",
+        "failed_attempts": 21,
+        "unique_usernames_targeted": 9,
+        "targeted_usernames": [
+          "admin",
+          "devops",
+          "git",
+          "guest",
+          "oracle",
+          "postgres",
+          "root",
+          "test",
+          "ubuntu"
+        ],
+        "first_seen": "2026-11-15T09:10:05+00:00",
+        "last_seen": "2026-11-15T22:30:54+00:00",
+        "window_seconds": 48049,
+        "severity": "HIGH"
+      },
+      {
+        "source_ip": "198.51.100.88",
+        "failed_attempts": 7,
+        "unique_usernames_targeted": 3,
+        "targeted_usernames": [
+          "admin",
+          "monitor",
+          "root"
+        ],
+        "first_seen": "2026-11-15T02:14:03+00:00",
+        "last_seen": "2026-11-15T23:18:40+00:00",
+        "window_seconds": 75877,
+        "severity": "HIGH"
+      },
+      {
+        "source_ip": "203.0.113.77",
+        "failed_attempts": 6,
+        "unique_usernames_targeted": 1,
+        "targeted_usernames": [
+          "carlos.dev"
+        ],
+        "first_seen": "2026-11-15T11:22:03+00:00",
+        "last_seen": "2026-11-15T11:22:45+00:00",
+        "window_seconds": 42,
+        "severity": "MEDIUM"
+      },
+      {
+        "source_ip": "203.0.113.19",
+        "failed_attempts": 5,
+        "unique_usernames_targeted": 5,
+        "targeted_usernames": [
+          "admin",
+          "backup",
+          "staging",
+          "support",
+          "tomcat"
+        ],
+        "first_seen": "2026-11-15T03:41:10+00:00",
+        "last_seen": "2026-11-15T21:11:09+00:00",
+        "window_seconds": 62999,
+        "severity": "HIGH"
+      }
+    ],
+    "compromised_credential_patterns": [
+      {
+        "source_ip": "203.0.113.77",
+        "compromised_user": "carlos.dev",
+        "auth_method": "password",
+        "preceding_failed_attempts": 6,
+        "preceding_same_user_failures": 6,
+        "first_failure": "2026-11-15T11:22:03+00:00",
+        "accepted_at": "2026-11-15T11:22:54+00:00",
+        "severity": "HIGH"
+      }
+    ],
+    "off_hours_privileged_attempts": [
+      {
+        "source_ip": "198.51.100.88",
+        "attempt_count": 5,
+        "targeted_users": [
+          "admin",
+          "root"
+        ],
+        "any_accepted": false,
+        "first_seen": "2026-11-15T02:14:03+00:00",
+        "last_seen": "2026-11-15T02:14:31+00:00",
+        "severity": "MEDIUM"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "SSH-BF-198.51.100.42",
+      "category": "BRUTE_FORCE_CANDIDATE",
+      "severity": "HIGH",
+      "source_ip": "198.51.100.42",
+      "summary": "198.51.100.42 generated 21 failed SSH attempts across 9 username(s) within 48049s.",
+      "evidence": {
+        "source_ip": "198.51.100.42",
+        "failed_attempts": 21,
+        "unique_usernames_targeted": 9,
+        "targeted_usernames": [
+          "admin",
+          "devops",
+          "git",
+          "guest",
+          "oracle",
+          "postgres",
+          "root",
+          "test",
+          "ubuntu"
+        ],
+        "first_seen": "2026-11-15T09:10:05+00:00",
+        "last_seen": "2026-11-15T22:30:54+00:00",
+        "window_seconds": 48049,
+        "severity": "HIGH"
+      }
+    },
+    {
+      "id": "SSH-BF-198.51.100.88",
+      "category": "BRUTE_FORCE_CANDIDATE",
+      "severity": "HIGH",
+      "source_ip": "198.51.100.88",
+      "summary": "198.51.100.88 generated 7 failed SSH attempts across 3 username(s) within 75877s.",
+      "evidence": {
+        "source_ip": "198.51.100.88",
+        "failed_attempts": 7,
+        "unique_usernames_targeted": 3,
+        "targeted_usernames": [
+          "admin",
+          "monitor",
+          "root"
+        ],
+        "first_seen": "2026-11-15T02:14:03+00:00",
+        "last_seen": "2026-11-15T23:18:40+00:00",
+        "window_seconds": 75877,
+        "severity": "HIGH"
+      }
+    },
+    {
+      "id": "SSH-BF-203.0.113.19",
+      "category": "BRUTE_FORCE_CANDIDATE",
+      "severity": "HIGH",
+      "source_ip": "203.0.113.19",
+      "summary": "203.0.113.19 generated 5 failed SSH attempts across 5 username(s) within 62999s.",
+      "evidence": {
+        "source_ip": "203.0.113.19",
+        "failed_attempts": 5,
+        "unique_usernames_targeted": 5,
+        "targeted_usernames": [
+          "admin",
+          "backup",
+          "staging",
+          "support",
+          "tomcat"
+        ],
+        "first_seen": "2026-11-15T03:41:10+00:00",
+        "last_seen": "2026-11-15T21:11:09+00:00",
+        "window_seconds": 62999,
+        "severity": "HIGH"
+      }
+    },
+    {
+      "id": "SSH-COMP-203.0.113.77-carlos.dev",
+      "category": "SUSPICIOUS_CREDENTIAL_COMPROMISE",
+      "severity": "HIGH",
+      "source_ip": "203.0.113.77",
+      "summary": "Account 'carlos.dev' accepted via password from 203.0.113.77 immediately after 6 failed attempts.",
+      "evidence": {
+        "source_ip": "203.0.113.77",
+        "compromised_user": "carlos.dev",
+        "auth_method": "password",
+        "preceding_failed_attempts": 6,
+        "preceding_same_user_failures": 6,
+        "first_failure": "2026-11-15T11:22:03+00:00",
+        "accepted_at": "2026-11-15T11:22:54+00:00",
+        "severity": "HIGH"
+      }
+    },
+    {
+      "id": "SSH-BF-203.0.113.77",
+      "category": "BRUTE_FORCE_CANDIDATE",
+      "severity": "MEDIUM",
+      "source_ip": "203.0.113.77",
+      "summary": "203.0.113.77 generated 6 failed SSH attempts across 1 username(s) within 42s.",
+      "evidence": {
+        "source_ip": "203.0.113.77",
+        "failed_attempts": 6,
+        "unique_usernames_targeted": 1,
+        "targeted_usernames": [
+          "carlos.dev"
+        ],
+        "first_seen": "2026-11-15T11:22:03+00:00",
+        "last_seen": "2026-11-15T11:22:45+00:00",
+        "window_seconds": 42,
+        "severity": "MEDIUM"
+      }
+    },
+    {
+      "id": "SSH-OFFHOURS-198.51.100.88",
+      "category": "OFF_HOURS_PRIVILEGED_ACCESS",
+      "severity": "MEDIUM",
+      "source_ip": "198.51.100.88",
+      "summary": "5 off-hours privileged login attempt(s) targeting admin, root from 198.51.100.88 (UTC 00:00-06:00).",
+      "evidence": {
+        "source_ip": "198.51.100.88",
+        "attempt_count": 5,
+        "targeted_users": [
+          "admin",
+          "root"
+        ],
+        "any_accepted": false,
+        "first_seen": "2026-11-15T02:14:03+00:00",
+        "last_seen": "2026-11-15T02:14:31+00:00",
+        "severity": "MEDIUM"
+      }
+    }
+  ],
+  "recommended_actions": [
+    {
+      "priority": "P1 - IMMEDIATE",
+      "action": "Lock or rotate credentials for potentially compromised account(s) (carlos.dev), terminate active SSH sessions from 203.0.113.77, and audit shell history, cron jobs, and authorized_keys for persistence."
+    },
+    {
+      "priority": "P1 - HIGH",
+      "action": "Disable SSH password authentication ('PasswordAuthentication no') in /etc/ssh/sshd_config and enforce public-key authentication only."
+    },
+    {
+      "priority": "P2 - HIGH",
+      "action": "Block or rate-limit high-frequency offending source IP(s) (198.51.100.42, 198.51.100.88, 203.0.113.77, 203.0.113.19) at the host firewall (nftables) or cloud security group, and verify fail2ban/crowdsec coverage."
+    },
+    {
+      "priority": "P2 - MEDIUM",
+      "action": "Confirm 'PermitRootLogin no' is enforced in sshd_config and restrict SSH ingress to approved bastion/VPN management subnets."
+    }
+  ],
+  "briefing": {
+    "mode": "deterministic_fallback",
+    "model": null,
+    "reason": "OPENAI_API_KEY not configured; generated offline deterministic summary.",
+    "markdown": "### Incident Triage Briefing (Overall Severity: HIGH)\n\nAnalyzed **56** parsed SSH authentication events (**13** accepted, **43** failed) across **8** unique source IP(s), producing **6** deterministic alert(s).\n\n#### Priority Findings\n- **[HIGH] BRUTE_FORCE_CANDIDATE** (`SSH-BF-198.51.100.42`): 198.51.100.42 generated 21 failed SSH attempts across 9 username(s) within 48049s.\n- **[HIGH] BRUTE_FORCE_CANDIDATE** (`SSH-BF-198.51.100.88`): 198.51.100.88 generated 7 failed SSH attempts across 3 username(s) within 75877s.\n- **[HIGH] BRUTE_FORCE_CANDIDATE** (`SSH-BF-203.0.113.19`): 203.0.113.19 generated 5 failed SSH attempts across 5 username(s) within 62999s.\n- **[HIGH] SUSPICIOUS_CREDENTIAL_COMPROMISE** (`SSH-COMP-203.0.113.77-carlos.dev`): Account 'carlos.dev' accepted via password from 203.0.113.77 immediately after 6 failed attempts.\n- **[MEDIUM] BRUTE_FORCE_CANDIDATE** (`SSH-BF-203.0.113.77`): 203.0.113.77 generated 6 failed SSH attempts across 1 username(s) within 42s.\n- **[MEDIUM] OFF_HOURS_PRIVILEGED_ACCESS** (`SSH-OFFHOURS-198.51.100.88`): 5 off-hours privileged login attempt(s) targeting admin, root from 198.51.100.88 (UTC 00:00-06:00).\n\n#### Immediate Next Steps\n- **P1 - IMMEDIATE**: Lock or rotate credentials for potentially compromised account(s) (carlos.dev), terminate active SSH sessions from 203.0.113.77, and audit shell history, cron jobs, and authorized_keys for persistence.\n- **P1 - HIGH**: Disable SSH password authentication ('PasswordAuthentication no') in /etc/ssh/sshd_config and enforce public-key authentication only.\n- **P2 - HIGH**: Block or rate-limit high-frequency offending source IP(s) (198.51.100.42, 198.51.100.88, 203.0.113.77, 203.0.113.19) at the host firewall (nftables) or cloud security group, and verify fail2ban/crowdsec coverage.\n- **P2 - MEDIUM**: Confirm 'PermitRootLogin no' is enforced in sshd_config and restrict SSH ingress to approved bastion/VPN management subnets."
+  }
+}

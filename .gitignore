@@ -1,0 +1,27 @@
+# Python runtime & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+
+# Environment secrets (keep .env.example tracked)
+.env
+.env.*
+!.env.example
+
+# Local ad-hoc logs and temporary reports (keep sample_data and example output)
+*.log
+!sample_data/synthetic_auth_ssh.log
+outputs/*.json
+!outputs/example_triage_report.json
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
